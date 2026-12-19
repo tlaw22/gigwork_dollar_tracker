@@ -4,8 +4,10 @@ import '../services/app_launcher_service.dart';
 import '../widgets/custom_numeric_keypad.dart';
 import '../widgets/metric_card.dart';
 import '../widgets/offer_input_form.dart';
+import '../widgets/pwa_install_dialog.dart';
 import '../widgets/session_tracker_card.dart';
 import '../widgets/trip_history_card.dart';
+import 'about_screen.dart';
 import 'offer_log_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -48,6 +50,13 @@ class _HomeScreenState extends State<HomeScreen> {
     _milesController.text = '9';
     _minutesController.text = '20';
     _calculateMetrics();
+
+    // Prompt user to install PWA on web launch
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        PwaInstallDialog.showIfWeb(context);
+      }
+    });
   }
 
   @override
@@ -417,6 +426,16 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
             tooltip: widget.isDarkMode ? 'Light Mode' : 'Dark Mode',
             onPressed: widget.onToggleTheme,
+          ),
+          IconButton(
+            icon: const Icon(Icons.info_outline_rounded),
+            tooltip: 'About & User Guide',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (ctx) => const AboutScreen()),
+              );
+            },
           ),
         ],
       ),
